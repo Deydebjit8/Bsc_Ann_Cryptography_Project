@@ -1,0 +1,73 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.15"]
+        db: ["mysql:8.0", "mariadb:10.4"]
+    services:
+      db:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_DATABASE: ann_crypto
+          MYSQL_USER: ann_app
+          MYSQL_PASSWORD: ann_app_pw
+          MYSQL_ROOT_PASSWORD: root_pw
+          MARIADB_DATABASE: ann_crypto
+          MARIADB_USER: ann_app
+          MARIADB_PASSWORD: ann_app_pw
+          MARIADB_ROOT_PASSWORD: root_pw
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot_pw"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: End-to-end check against the real MySQL service
+        env:
+          DATABASE_URL: mysql+pymysql://ann_app:ann_app_pw@127.0.0.1:3306/ann_crypto
+        run: |
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8000/api/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/api/health
+          curl -sf -X POST http://127.0.0.1:8000/api/encrypt \
+            -H 'Content-Type: application/json' \
+            -d '{"plaintext":"CI smoke test"}' | tee /tmp/enc.json
+          curl -sf http://127.0.0.1:8000/api/history | grep -q "CI smoke test"
+
+  frontend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "26"]
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install
+      - run: npm run lint
+      - run: npm run build
