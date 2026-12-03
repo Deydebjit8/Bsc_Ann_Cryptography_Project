@@ -61,7 +61,7 @@ Every `/api/encrypt` and `/api/decrypt` call is logged to MySQL (plaintext, key,
 │   │   ├── db/                  database.py, models.py
 │   │   ├── cli.py               command-line tool
 │   │   └── main.py              FastAPI app, CORS, startup
-│   ├── tests/                   77 crypto/API/CLI tests + report_reference.py
+│   ├── tests/                   automated crypto/API/CLI tests and report reference checks
 │   ├── requirements.txt
 │   ├── .env.example
 │   └── Dockerfile
@@ -170,8 +170,8 @@ Spins up MySQL, the backend (`:8000`) and the frontend (`:5173`) together. First
 | Method | Path | Body | Notes |
 |---|---|---|---|
 | `GET` | `/api/health` | — | `{"status": "ok"}` |
-| `POST` | `/api/encrypt` | `{"plaintext": "..."}` | Returns key (hex + chars), intermediate/final ciphertext, token, and the eight nodes. Logs to history. |
-| `POST` | `/api/decrypt` | `{"token": "...", "key_hex": "..."}` | Returns `{"plaintext": "..."}`. Logs to history, including failures. |
+| `POST` | `/api/encrypt` | `{"plaintext": "..." }` | Returns key (hex + chars), intermediate/final ciphertext, token, and the eight nodes. Logs to history. |
+| `POST` | `/api/decrypt` | `{"token": "...", "key_hex": "..." }` | Returns `{"plaintext": "..." }`. Logs to history, including failures. |
 | `GET` | `/api/history?limit=50` | — | Most recent calls first, newest first. |
 | `DELETE` | `/api/history` | — | Clears the log. |
 
