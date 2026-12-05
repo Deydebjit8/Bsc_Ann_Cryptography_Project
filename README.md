@@ -2,7 +2,7 @@
 
 **B.Sc. (Honours) Computer Science project** — *A Survey on Information Security Using Artificial Neural Network*
 
-A symmetric-key encryption and decryption heuristic organised as a feed-forward network of eight processing nodes. Implemented as a REST API (FastAPI) backed by MySQL, with a React + Tailwind CSS web client, a command-line tool, automated tests, Docker support and CI.
+A symmetric-key encryption and decryption heuristic organised as a fixed data flow of eight processing nodes (the report presents it as a feed-forward network; there is no learning step). Implemented as a REST API (FastAPI) backed by MySQL, with a React + Tailwind CSS web client, a command-line tool, automated tests, Docker support and CI.
 
 | | |
 |---|---|
