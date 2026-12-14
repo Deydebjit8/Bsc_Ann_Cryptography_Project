@@ -1,5 +1,7 @@
 # Information Security Using Artificial Neural Network
 
+[![Tests](https://github.com/Deydebjit8/Bsc_Ann_Cryptography_Project/actions/workflows/tests.yml/badge.svg)](https://github.com/Deydebjit8/Bsc_Ann_Cryptography_Project/actions/workflows/tests.yml)
+
 **B.Sc. (Honours) Computer Science project** — *A Survey on Information Security Using Artificial Neural Network*
 
 A symmetric-key encryption and decryption heuristic organised as a fixed data flow of eight processing nodes (the report presents it as a feed-forward network; there is no learning step). Implemented as a REST API (FastAPI) backed by MySQL, with a React + Tailwind CSS web client, a command-line tool, automated tests, Docker support and CI.
@@ -96,8 +98,8 @@ Every `/api/encrypt` and `/api/decrypt` call is logged to MySQL (plaintext, key,
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Deydebjit8/Bsc_Ann_Cryptography_Project.git
+cd Bsc_Ann_Cryptography_Project
 ```
 
 ### 2. Set up MySQL
@@ -218,4 +220,4 @@ From the report:
 
 ## License
 
-No license file has been added yet, so all rights remain with the authors. The authors should agree on a license (and check the college's rules) before adding a `LICENSE` file and making the repository public.
+No license file has been added yet, so all rights remain with the authors. The authors should agree on a license (and check the college's rules) before adding a `LICENSE` file.
